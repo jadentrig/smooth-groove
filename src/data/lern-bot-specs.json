@@ -1,0 +1,494 @@
+{
+  "rudiments_log": "# Drum rudiments sent (YYYY-MM-DD | rudiment name)\n2026-12-14 | Single stroke roll\n2026-12-14 | Double stroke roll\n2026-12-14 | Single paradiddle\n2026-12-14 | Single stroke four\n2026-12-14 | Flam tap\n2026-12-14 | Single drag tap\n2026-12-15 | Five stroke roll\n2026-12-15 | Triple paradiddle\n2026-12-15 | Flam paradiddle\n2026-12-16 | Seven stroke roll\n2026-12-16 | Flamacue\n2026-12-16 | Lesson 25\n2026-12-17 | Nine stroke roll\n2026-12-17 | Inverted paradiddle\n2026-12-17 | Pataflafla\n2026-12-18 | Six stroke roll\n2026-12-18 | Single flammed mill\n2026-12-18 | Double drag tap\n2026-12-21 | Eleven stroke roll\n2026-12-21 | Inverted flam tap\n2026-12-21 | Single stroke seven\n",
+  "specs": {
+    "2026-12-14.json": {
+      "date": "2026-12-14",
+      "rudiments": [
+        {
+          "name": "Single stroke four",
+          "tempo": "Start 70 BPM  >  Goal 130 BPM",
+          "bars": [
+            {
+              "notes": "r l r L z*4 r l r L z*4"
+            },
+            {
+              "notes": "r l r L  r l r L  r l r L  r l r L"
+            },
+            {
+              "notes": "r l r L  r l r L  r l r L  r l r L",
+              "accent_voice": "t1"
+            },
+            {
+              "notes": "r l r L  r l r L  r l r L  R@c+k*4",
+              "beat_voices": [
+                "t1",
+                "t2",
+                "f",
+                "s"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Flam tap",
+          "tempo": "Start 60 BPM  >  Goal 110 BPM",
+          "bars": [
+            {
+              "notes": "(l)R*2 r*2 (r)L*2 l*2  (l)R*2 r*2 (r)L*2 l*2"
+            },
+            {
+              "notes": "(l)R r (r)L l  (l)R r (r)L l  (l)R r (r)L l  (l)R r (r)L l"
+            },
+            {
+              "notes": "(l)R r (r)L l  (l)R r (r)L l  (l)R r (r)L l  (l)R r (r)L l",
+              "accent_voice": "t1"
+            },
+            {
+              "notes": "(l)R r (r)L l  (l)R r (r)L l  (l)R@f r@f (r)L@f l@f  (l)R@c+k*4"
+            }
+          ]
+        },
+        {
+          "name": "Single drag tap",
+          "tempo": "Start 55 BPM  >  Goal 100 BPM",
+          "bars": [
+            {
+              "notes": "(ll)r*2 L*2 (rr)l*2 R*2  (ll)r*2 L*2 (rr)l*2 R*2"
+            },
+            {
+              "notes": "(ll)r*2 L*2 (rr)l*2 R*2  (ll)r*2 L*2 (rr)l*2 R*2",
+              "accent_voice": "t1"
+            },
+            {
+              "notes": "(ll)r L (rr)l R  (ll)r L (rr)l R  (ll)r L (rr)l R  (ll)r L (rr)l R"
+            },
+            {
+              "notes": "(ll)r L (rr)l R  (ll)r L (rr)l R  (ll)r L (rr)l R  R@c+k*4",
+              "beat_voices": [
+                "t2",
+                "f",
+                "s",
+                "s"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "2026-12-15-latin.json": {
+      "date": "2026-12-15",
+      "rudiments": [
+        {
+          "name": "Salsa groove 1 - cascara + 2-3 son clave",
+          "tempo": "Start 70 BPM  >  Goal 95 BPM",
+          "bars_per_system": 1,
+          "bars": [
+            {
+              "notes": "r@h*2 z*2 r@h+s*2 _@k*2 l@s+h*2 r@h*2 _@k*2 r@h*2"
+            },
+            {
+              "notes": "l@h+s*2 z*2 r@h*2 l@h+s+k*2 z*2 r@h*2 l@s+k*2 r@h*2"
+            },
+            {
+              "notes": "r@h*2 z*2 r@h+s*2 _@k*2 l@s+h*2 r@h*2 _@k*2 r@h*2"
+            },
+            {
+              "notes": "l@h+s*2 z*2 r@h*2 l@h+s+k*2 z*2 r@h*2 l@s+k*2 r@h*2"
+            }
+          ]
+        },
+        {
+          "name": "Salsa groove 2 - bell + clave + fill",
+          "tempo": "Start 75 BPM  >  Goal 100 BPM",
+          "bars": [
+            {
+              "notes": "R@h*2 r@h*2 R@h+s*2 r@h+k*2 R@h+s*2 r@h*2 R@h+k*2 r@h*2"
+            },
+            {
+              "notes": "R@h+s*2 r@h*2 R@h*2 r@h+s+k*2 R@h*2 r@h*2 R@h+s+k*2 r@h*2"
+            },
+            {
+              "notes": "R@h*2 r@h*2 R@h+s*2 r@h+k*2 R@h+s*2 r@h*2 R@h+k*2 r@h*2"
+            },
+            {
+              "notes": "r l r l r l r l r l r l R@c+k*4",
+              "beat_voices": [
+                "t1",
+                "t2",
+                "f",
+                "s"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "2026-12-15.json": {
+      "date": "2026-12-15",
+      "rudiments": [
+        {
+          "name": "Five stroke roll",
+          "tempo": "Start 60 BPM  >  Goal 100 BPM",
+          "bars": [
+            {
+              "notes": "r r l l R*4 l l r r L*4"
+            },
+            {
+              "notes": "r r l l R*4 l l r r L*4",
+              "accent_voice": "t1"
+            },
+            {
+              "notes": "r r l l R*4 l l r r L*4",
+              "accent_voice": "f"
+            },
+            {
+              "notes": "r r l l R*2 l l r r L*2 R@c+k*4"
+            }
+          ]
+        },
+        {
+          "name": "Triple paradiddle",
+          "tempo": "Start 60 BPM  >  Goal 110 BPM",
+          "bars": [
+            {
+              "notes": "R l r l r l r r L r l r l r l l"
+            },
+            {
+              "notes": "R l r l r l r r L r l r l r l l",
+              "accent_voice": "t1"
+            },
+            {
+              "notes": "R l r l r l r r L r l r l r l l",
+              "beat_voices": [
+                "s",
+                "t1",
+                "t2",
+                "f"
+              ]
+            },
+            {
+              "notes": "R l r l r l r r L r l r R@c+k*4"
+            }
+          ]
+        },
+        {
+          "name": "Flam paradiddle",
+          "tempo": "Start 50 BPM  >  Goal 90 BPM",
+          "bars": [
+            {
+              "notes": "(l)R l r r (r)L r l l (l)R l r r (r)L r l l"
+            },
+            {
+              "notes": "(l)R l r r (r)L r l l (l)R l r r (r)L r l l",
+              "accent_voice": "t1"
+            },
+            {
+              "notes": "(l)R l r r (r)L r l l (l)R l r r (r)L r l l",
+              "accent_voice": "f"
+            },
+            {
+              "notes": "(l)R l r r (r)L r l l (l)R l r r R@c+k*4"
+            }
+          ]
+        }
+      ]
+    },
+    "2026-12-16.json": {
+      "date": "2026-12-16",
+      "rudiments": [
+        {
+          "name": "Seven stroke roll",
+          "tempo": "Start 60 BPM  >  Goal 100 BPM",
+          "bars": [
+            {
+              "notes": "l l r r l l R*2  r r l l r r L*2"
+            },
+            {
+              "notes": "l l r r l l R*2  r r l l r r L*2",
+              "accent_voice": "t1"
+            },
+            {
+              "notes": "l l r r l l R*2  r r l l r r L*2",
+              "beat_voices": [
+                "s",
+                "t1",
+                "t2",
+                "f"
+              ]
+            },
+            {
+              "notes": "l l r r l l R@t1*2  r r l l R@c+k*4",
+              "beat_voices": [
+                "s",
+                "t1",
+                "t2",
+                "f"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Flamacue",
+          "tempo": "Start 55 BPM  >  Goal 95 BPM",
+          "bars": [
+            {
+              "notes": "(l)r L r l (l)r*4  (r)l R l r (r)l*4"
+            },
+            {
+              "notes": "(l)r L r l (l)r*4  (r)l R l r (r)l*4",
+              "accent_voice": "t1"
+            },
+            {
+              "notes": "(l)r L r l (l)r@t1*4  (r)l R l r (r)l@f*4",
+              "accent_voice": "t2"
+            },
+            {
+              "notes": "(l)r L r l  (l)r@t1 L@t1 r@f l@f  R@c+k*4 z*4"
+            }
+          ]
+        },
+        {
+          "name": "Lesson 25",
+          "tempo": "Start 60 BPM  >  Goal 105 BPM",
+          "bars": [
+            {
+              "notes": "(ll)r l R*2  (rr)l r L*2  (ll)r l R*2  (rr)l r L*2"
+            },
+            {
+              "notes": "(ll)r l R*2  (rr)l r L*2  (ll)r l R*2  (rr)l r L*2",
+              "accent_voice": "t1"
+            },
+            {
+              "notes": "(ll)r l R*2  (rr)l r L*2  (ll)r l R*2  (rr)l r L*2",
+              "accent_voice": "f"
+            },
+            {
+              "notes": "(ll)r l R@t1*2  (rr)l r L@t2*2  (ll)r@f l@f R@f*2  R@c+k*4"
+            }
+          ]
+        }
+      ]
+    },
+    "2026-12-17.json": {
+      "date": "2026-12-17",
+      "rudiments": [
+        {
+          "name": "Nine stroke roll",
+          "tempo": "Start 60 BPM  >  Goal 105 BPM",
+          "bars": [
+            {
+              "notes": "r r l l  r r l l  R*4  z*4"
+            },
+            {
+              "notes": "l l r r  l l r r  L*4  z*4"
+            },
+            {
+              "notes": "r r l l  r r l l  R*4  z*4",
+              "beat_voices": [
+                "s",
+                "t1",
+                "t2",
+                "f"
+              ]
+            },
+            {
+              "notes": "r r l l  r r l l  R@t2*2 L@f*2  R@c+k*4",
+              "beat_voices": [
+                "s",
+                "t1",
+                "t2",
+                "f"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Inverted paradiddle",
+          "tempo": "Start 60 BPM  >  Goal 110 BPM",
+          "bars": [
+            {
+              "notes": "R l l r  L r r l  R l l r  L r r l"
+            },
+            {
+              "notes": "R l l r  L r r l  R l l r  L r r l",
+              "accent_voice": "t1"
+            },
+            {
+              "notes": "R@t1 l l r  L@f r r l  R@t1 l l r  L@f r r l"
+            },
+            {
+              "notes": "R l l r  L r r l  R l l r  R@c+k*4",
+              "beat_voices": [
+                "s",
+                "t1",
+                "t2",
+                "f"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Pataflafla",
+          "tempo": "Start 55 BPM  >  Goal 95 BPM",
+          "bars": [
+            {
+              "notes": "(l)R l r (r)L  (l)R l r (r)L  (l)R l r (r)L  (l)R l r (r)L"
+            },
+            {
+              "notes": "(l)R l r (r)L  (l)R l r (r)L  (l)R l r (r)L  (l)R l r (r)L",
+              "accent_voice": "t1"
+            },
+            {
+              "notes": "(l)R@t1 l r (r)L@f  (l)R@t1 l r (r)L@f  (l)R@t1 l r (r)L@f  (l)R@t1 l r (r)L@f"
+            },
+            {
+              "notes": "(l)R l r (r)L  (l)R@t1 l@t1 r@t1 (r)L@t1  (l)R@t2 l@t2 r@f (r)L@f  R@c+k*4"
+            }
+          ]
+        }
+      ]
+    },
+    "2026-12-18.json": {
+      "date": "2026-12-18",
+      "rudiments": [
+        {
+          "name": "Six stroke roll",
+          "tempo": "Start 60 BPM  >  Goal 110 BPM",
+          "bars": [
+            {
+              "notes": "R*2 l l r r L*2  R*2 l l r r L*2"
+            },
+            {
+              "notes": "R*2 l l r r L*2  R*2 l l r r L*2",
+              "accent_voice": "t1"
+            },
+            {
+              "notes": "R@t1*2 l l r r L@f*2  R@t1*2 l l r r L@f*2"
+            },
+            {
+              "notes": "R@t1*2 l l r r L@t2*2  r@f r@f l@f l@f R@c+k*4"
+            }
+          ]
+        },
+        {
+          "name": "Single flammed mill",
+          "tempo": "Start 55 BPM  >  Goal 100 BPM",
+          "bars": [
+            {
+              "notes": "(l)R r l r  (r)L l r l  (l)R r l r  (r)L l r l"
+            },
+            {
+              "notes": "(l)R r l r  (r)L l r l  (l)R r l r  (r)L l r l",
+              "accent_voice": "t1"
+            },
+            {
+              "notes": "(l)R@t1 r l r  (r)L@f l r l  (l)R@t1 r l r  (r)L@f l r l"
+            },
+            {
+              "notes": "(l)R r l r  (r)L@t1 l@t1 r@t1 l@t1  (l)R@t2 r@t2 l@f r@f  R@c+k*4"
+            }
+          ]
+        },
+        {
+          "name": "Double drag tap",
+          "tempo": "Start 60 BPM  >  Goal 110 BPM",
+          "bars": [
+            {
+              "notes": "(ll)r*2 (ll)r*2 L*4  (rr)l*2 (rr)l*2 R*4"
+            },
+            {
+              "notes": "(ll)r*2 (ll)r*2 L*4  (rr)l*2 (rr)l*2 R*4",
+              "accent_voice": "t1"
+            },
+            {
+              "notes": "(ll)r*2 (ll)r*2 L@t1*4  (rr)l*2 (rr)l*2 R@f*4"
+            },
+            {
+              "notes": "(ll)r*2 (ll)r*2 L@t1*4  (rr)l@t2*2 (rr)l@f*2 R@c+k*4"
+            }
+          ]
+        }
+      ]
+    },
+    "2026-12-21.json": {
+      "date": "2026-12-21",
+      "rudiments": [
+        {
+          "name": "Eleven stroke roll",
+          "tempo": "Start 60 BPM  >  Goal 100 BPM",
+          "bars": [
+            {
+              "notes": "r r l l r r l l r r L z*4 z"
+            },
+            {
+              "notes": "R r l l r r l l r r L z*4 z"
+            },
+            {
+              "notes": "r r l l r r l l r r L z*4 z",
+              "accent_voice": "t1"
+            },
+            {
+              "notes": "r r l l r r l l r r L z R@c+k*4",
+              "beat_voices": [
+                "s",
+                "t1",
+                "t2",
+                "f"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Inverted flam tap",
+          "tempo": "Start 60 BPM  >  Goal 100 BPM",
+          "bars": [
+            {
+              "notes": "(l)R l (r)L r (l)R l (r)L r (l)R l (r)L r (l)R l (r)L r"
+            },
+            {
+              "notes": "(l)R l (r)L r (l)R l (r)L r (l)R l (r)L r (l)R l (r)L r"
+            },
+            {
+              "notes": "(l)R l (r)L r (l)R l (r)L r (l)R l (r)L r (l)R l (r)L r",
+              "accent_voice": "t1"
+            },
+            {
+              "notes": "(l)R l (r)L r (l)R l (r)L r (l)R l (r)L r (l)R l (r)L R@c+k",
+              "beat_voices": [
+                "s",
+                "t1",
+                "t2",
+                "f"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Single stroke seven",
+          "tempo": "Start 70 BPM  >  Goal 120 BPM",
+          "bars": [
+            {
+              "notes": "r l r l r l R z r l r l r l R z"
+            },
+            {
+              "notes": "R l r l r l r z R l r l r l r z"
+            },
+            {
+              "notes": "r l r l r l R z r l r l r l R z",
+              "accent_voice": "t1"
+            },
+            {
+              "notes": "r l r l r l R z r l r l r l R@c+k*2",
+              "beat_voices": [
+                "s",
+                "t1",
+                "t2",
+                "f"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
