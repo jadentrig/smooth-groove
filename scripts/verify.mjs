@@ -3,6 +3,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseRudiment } from "../src/js/parser.js";
 import { noteDurations, msToHz, quarterMs } from "../src/js/timing.js";
+import { AFFILIATE_RECOMMENDATIONS_ENABLED } from "../src/data/affiliate-config.js";
+import { midiToFreq, noteToMidi, scalePitchClasses, DRUM_TUNINGS } from "../src/js/pitch.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const out = path.join(root, "out");
@@ -47,6 +49,13 @@ for (const url of urls) {
   assert(html.includes(`rel="canonical"`), `canonical missing in ${file}`);
   assert(html.includes(url === `${ORIGIN}/` ? `${ORIGIN}/` : url), `canonical url missing in ${file}`);
   assert(html.includes("<title>"), `title missing in ${file}`);
+  for (const policy of ["/about/", "/privacy/", "/disclosure/", "/contact/"]) {
+    assert(html.includes(`/smooth-groove${policy}`), `footer missing ${policy} in ${file}`);
+  }
+  if (!AFFILIATE_RECOMMENDATIONS_ENABLED) {
+    assert(!html.includes("gear-box"), `affiliate box rendered while disabled in ${file}`);
+    assert(!html.includes("amazon.com") && !html.includes("guitarcenter.com") && !html.includes("musiciansfriend.com"), `affiliate link rendered while disabled in ${file}`);
+  }
   const hrefs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
   for (const href of hrefs) {
     if (href.startsWith("http") || href.startsWith("#")) continue;
@@ -66,5 +75,13 @@ for (const file of ["sitemap.xml", "robots.txt", "6ba19139c8e1d91ab1e7d1fe370b2d
 const home = await readFile(path.join(out, "index.html"), "utf8");
 assert(home.includes("/smooth-groove/js/metronome.js"), "metronome script");
 assert(!home.includes("setInterval"), "home should not use setInterval");
+assert(AFFILIATE_RECOMMENDATIONS_ENABLED === false, "affiliate flag must default to false");
+assert(Math.abs(midiToFreq(noteToMidi("A", 4)) - 440) < 1e-9, "A4 is 440 Hz");
+assert(scalePitchClasses("A", "pentatonic").includes(9) && scalePitchClasses("A", "pentatonic").includes(0), "A pentatonic");
+assert(DRUM_TUNINGS.rock.drums.snare.batter.note === "D3", "rock snare batter");
+const sitemap = await readFile(path.join(out, "sitemap.xml"), "utf8");
+for (const pathName of ["/tools/bpm-finder/", "/tools/drum-tuning/", "/tools/bass-fretboard/", "/about/", "/privacy/", "/disclosure/", "/contact/"]) {
+  assert(sitemap.includes(`https://jadentrig.github.io/smooth-groove${pathName}`), `sitemap missing ${pathName}`);
+}
 
 console.log(`Verified ${parsed} lessons, BPM math, and ${urls.length} pages`);

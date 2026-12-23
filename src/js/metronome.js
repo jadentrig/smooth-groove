@@ -199,7 +199,8 @@ function bind() {
       toggle();
     }
   });
-  setBpm(120);
+  const requested = Number(new URLSearchParams(window.location.search).get("bpm"));
+  setBpm(Number.isFinite(requested) && requested > 0 ? requested : 120);
   renderBeats();
 }
 

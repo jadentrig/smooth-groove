@@ -1,7 +1,8 @@
 import { mkdir, readFile, writeFile, cp, rm } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseRudiment, slugify } from "../src/js/parser.js";
+import { parseRudiment } from "../src/js/parser.js";
+import { AFFILIATE_RECOMMENDATIONS_ENABLED, AFFILIATE_IDS } from "../src/data/affiliate-config.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const out = path.join(root, "out");
@@ -41,6 +42,9 @@ function nav(current) {
     ["/grooves/", "Jam grooves"],
     ["/bass-tuner/", "Bass tuner"],
     ["/tools/", "Tools"],
+    ["/tools/bpm-finder/", "BPM finder"],
+    ["/tools/drum-tuning/", "Drum tuning"],
+    ["/tools/bass-fretboard/", "Fretboard"],
   ];
   return items
     .map(([href, label]) => {
@@ -48,6 +52,16 @@ function nav(current) {
       return `<a href="${BASE}${href === "/" ? "/" : href}"${currentAttr}>${label}</a>`;
     })
     .join("");
+}
+
+function affiliateBox() {
+  if (!AFFILIATE_RECOMMENDATIONS_ENABLED) return "";
+  const idsReady = Object.values(AFFILIATE_IDS).some((value) => String(value).trim());
+  if (!idsReady) return "";
+  return `<aside class="gear-box" aria-label="Recommended practice gear">
+    <p class="ad-label">Recommended Practice Gear · affiliate links</p>
+    <p>These recommendations may earn Smooth Groove a commission. See the <a href="${BASE}/disclosure/">affiliate disclosure</a>.</p>
+  </aside>`;
 }
 
 function layout({ title, description, canonicalPath, current, body, extraHead = "" }) {
@@ -79,11 +93,19 @@ function layout({ title, description, canonicalPath, current, body, extraHead = 
   </header>
   <main id="main" class="wrap">
     ${body}
+    ${affiliateBox()}
   </main>
   <footer class="footer">
     <div class="wrap">
       <p>Smooth Groove is a free, static practice room for metronome work, 21 drum rudiments, Latin clave and tumbao, bass tuning, and pocket grooves. Audio is synthesized in your browser.</p>
-      <p><a href="${BASE}/">Home</a> · <a href="${ORIGIN}/sitemap.xml">Sitemap</a></p>
+      <nav class="footer-links" aria-label="Site">
+        <a href="${BASE}/">Home</a>
+        <a href="${BASE}/about/">About</a>
+        <a href="${BASE}/privacy/">Privacy</a>
+        <a href="${BASE}/disclosure/">Disclosure</a>
+        <a href="${BASE}/contact/">Contact</a>
+        <a href="${ORIGIN}/sitemap.xml">Sitemap</a>
+      </nav>
     </div>
   </footer>
   <script type="module" src="${BASE}/js/analytics.js"></script>
@@ -187,6 +209,9 @@ function homePage() {
         <a class="card" href="${BASE}/grooves/"><strong>Jam grooves</strong><span>Mute or solo kick, snare, hat, and percussion.</span></a>
         <a class="card" href="${BASE}/bass-tuner/"><strong>Bass tuner & drone</strong><span>4-string, 5-string, Drop D, and key drones.</span></a>
         <a class="card" href="${BASE}/tools/"><strong>BPM tools</strong><span>Milliseconds, Hz, and a polyrhythm player.</span></a>
+        <a class="card" href="${BASE}/tools/bpm-finder/"><strong>Song BPM finder</strong><span>Tap tempo, stability, and half-time or double-time.</span></a>
+        <a class="card" href="${BASE}/tools/drum-tuning/"><strong>Drum tuning</strong><span>Jazz, rock, funk, R&amp;B, and metal pitch targets.</span></a>
+        <a class="card" href="${BASE}/tools/bass-fretboard/"><strong>Bass fretboard</strong><span>Notes, scales, and a find-the-note quiz.</span></a>
       </section>
     `,
   });
@@ -411,6 +436,11 @@ function toolsPage() {
         <h1>BPM math and polyrhythms</h1>
         <p class="lede">Delay times, LFO rates, and a two-voice polyrhythm player with a moving pulse.</p>
       </section>
+      <section class="cards">
+        <a class="card" href="${BASE}/tools/bpm-finder/"><strong>Tap tempo &amp; song BPM finder</strong><span>Spacebar or tap pad, rolling average, stability, half and double time.</span></a>
+        <a class="card" href="${BASE}/tools/drum-tuning/"><strong>Drum tuning reference</strong><span>Snare, toms, and kick targets with batter and resonant tones.</span></a>
+        <a class="card" href="${BASE}/tools/bass-fretboard/"><strong>Bass fretboard trainer</strong><span>4-string and 5-string notes, scales, and a quiz.</span></a>
+      </section>
       <section class="panel">
         <h2>BPM to milliseconds & Hz</h2>
         <label for="calc-bpm">BPM <span id="calc-bpm-val">120</span></label>
@@ -439,6 +469,232 @@ function toolsPage() {
           <div class="playhead" id="poly-head"></div>
         </div>
         <p><button class="primary" id="poly-play" type="button">Play polyrhythm</button></p>
+      </section>
+    `,
+  });
+}
+
+function aboutPage() {
+  return layout({
+    title: "About Smooth Groove — Free Rhythm Practice Tools",
+    description:
+      "Smooth Groove is a free browser practice room for drummers, bass players, and rhythm-section musicians: metronome, rudiments, grooves, tuning, and fretboard tools.",
+    canonicalPath: "/about/",
+    current: "/about/",
+    body: `
+      <section class="hero">
+        <p class="kicker">About</p>
+        <h1>A free practice room for the rhythm section</h1>
+        <p class="lede">Smooth Groove is for drummers, bass players, and anyone locking a pocket. The tools run in the browser. There is no account, download, or subscription.</p>
+      </section>
+      <section class="panel prose">
+        <h2>Who it is for</h2>
+        <p>Drummers can work rudiments, check a song tempo, and hear drum-tuning reference pitches. Bass players can tune, hold a key drone, mute a groove down to the kick, and learn the fretboard. Rhythm-section players can practice clave, cascara, and tumbao against the same clock.</p>
+        <h2>How the tools work</h2>
+        <p>Clicks, drums, bass notes, and drones are synthesized with the Web Audio API on your device. Timing uses an audio lookahead scheduler so the pulse stays steady. Pages are static files hosted on GitHub Pages. Practice audio is not uploaded.</p>
+        <h2>What stays free</h2>
+        <p>The metronome, rudiment library, jam grooves, tuners, and practice tools are free to use. If labeled affiliate recommendations are added later, they will sit below the tools and will be disclosed on the <a href="${BASE}/disclosure/">disclosure page</a>.</p>
+      </section>
+    `,
+  });
+}
+
+function privacyPage() {
+  return layout({
+    title: "Privacy Policy | Smooth Groove",
+    description:
+      "Smooth Groove privacy policy: local browser storage, an aggregate pageview counter, and third-party advertising cookie opt-out information.",
+    canonicalPath: "/privacy/",
+    current: "/privacy/",
+    body: `
+      <section class="hero">
+        <p class="kicker">Privacy</p>
+        <h1>Privacy policy</h1>
+        <p class="lede">Smooth Groove does not require an account and does not ask for your name, email, or payment details to use the practice tools.</p>
+      </section>
+      <section class="panel prose">
+        <h2>Local browser storage</h2>
+        <p>The site may store a small session flag in your browser so the same pageview is not counted twice during one visit. That flag stays on your device. Clearing site data removes it. Tempo and tool settings are kept only while the page is open unless your browser restores the page.</p>
+        <h2>Aggregate pageview counter</h2>
+        <p>On the public site, each page may send an anonymous hit to a public counter at abacus.jasoncameron.dev. The counter records aggregate visit totals for the site and for each page. It is not used to build a personal profile, and localhost previews do not send hits.</p>
+        <h2>Hosting</h2>
+        <p>The site is served by GitHub Pages. GitHub may process standard technical logs such as IP address and browser type as part of delivering the pages. See GitHub’s privacy statement for that processing.</p>
+        <h2>Advertising and cookies</h2>
+        <p>Smooth Groove may later show third-party ads, including Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on prior visits to this site or other sites. Google’s use of advertising cookies enables it and its partners to serve ads based on visits to this site and/or other sites on the internet.</p>
+        <p>You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads">Google Ads Settings</a>. You can also opt out of some third-party vendors’ use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/">www.aboutads.info/choices</a> or <a href="https://www.youronlinechoices.eu/">Your Online Choices</a>. Browser controls can block or delete cookies. Ads are not loaded on the current site.</p>
+        <h2>Contact</h2>
+        <p>Privacy questions can be sent through the <a href="${BASE}/contact/">contact page</a>.</p>
+      </section>
+    `,
+  });
+}
+
+function disclosurePage() {
+  return layout({
+    title: "Affiliate Disclosure | Smooth Groove",
+    description:
+      "FTC affiliate disclosure for Smooth Groove. Recommendation boxes stay off until Amazon Associates, Guitar Center, or Musician's Friend IDs are added.",
+    canonicalPath: "/disclosure/",
+    current: "/disclosure/",
+    body: `
+      <section class="hero">
+        <p class="kicker">Disclosure</p>
+        <h1>Affiliate disclosure</h1>
+        <p class="lede">Smooth Groove may later recommend practice gear. If a link is an affiliate link, this page explains that relationship.</p>
+      </section>
+      <section class="panel prose">
+        <h2>Current status</h2>
+        <p>Affiliate recommendation boxes are turned off. The live site does not show placeholder product links, and no Amazon Associates, Guitar Center, or Musician’s Friend tracking IDs are installed yet.</p>
+        <h2>If recommendations are enabled</h2>
+        <p>Some links may be affiliate links. If you buy through those links, Smooth Groove may earn a commission at no extra cost to you. That commission does not change the price you pay. Recommendations, when shown, will be labeled “Recommended Practice Gear” and placed below the practice controls, not over them.</p>
+        <h2>Programs this page is ready for</h2>
+        <p>Amazon Associates, Guitar Center affiliate links, and Musician’s Friend affiliate links. As an Amazon Associate, Smooth Groove may earn from qualifying purchases once an Associates ID is added. Guitar Center and Musician’s Friend links will be identified the same way when those IDs are added.</p>
+        <h2>Editorial independence</h2>
+        <p>A commission does not decide which rudiment, groove, or tuning target a lesson uses. Practice tools remain free whether or not you use a recommendation.</p>
+      </section>
+    `,
+  });
+}
+
+function contactPage() {
+  return layout({
+    title: "Contact & Feedback | Smooth Groove",
+    description:
+      "Send Smooth Groove feedback through the public GitHub repository. No personal email address or phone number is published on this site.",
+    canonicalPath: "/contact/",
+    current: "/contact/",
+    body: `
+      <section class="hero">
+        <p class="kicker">Contact</p>
+        <h1>Contact and feedback</h1>
+        <p class="lede">Use the public repository for bug reports, lesson corrections, and tool requests. This site does not publish a personal email address or phone number.</p>
+      </section>
+      <section class="panel prose">
+        <h2>GitHub</h2>
+        <p>Open an issue at <a href="https://github.com/jadentrig/smooth-groove/issues">github.com/jadentrig/smooth-groove/issues</a>. Include the page URL and what you expected the tool to do.</p>
+        <h2>What to include</h2>
+        <p>For a timing or audio problem, note the browser, the BPM, and whether headphones or speakers were in use. For a rudiment page, name the lesson and the bar that looks wrong.</p>
+        <p>Please do not send passwords, payment details, or private recordings through a public issue.</p>
+      </section>
+    `,
+  });
+}
+
+function bpmFinderPage() {
+  return layout({
+    title: "Tap Tempo & Song BPM Finder | Smooth Groove",
+    description:
+      "Find a song tempo by tapping. Spacebar and a large tap button, rolling average BPM, stability indicator, half-time and double-time, and a link into the metronome.",
+    canonicalPath: "/tools/bpm-finder/",
+    current: "/tools/bpm-finder/",
+    extraHead: `<script type="module" src="${BASE}/js/bpm-finder.js"></script>`,
+    body: `
+      <section class="hero">
+        <p class="kicker">BPM finder</p>
+        <h1>Tap tempo and song BPM finder</h1>
+        <p class="lede">Tap along with a song. The readout uses a rolling average of your recent taps, then shows half-time and double-time.</p>
+      </section>
+      <section class="panel stack">
+        <div class="bpm-readout"><span id="finder-bpm">—</span><small>BPM</small></div>
+        <button class="tap-pad" id="finder-tap" type="button">Tap</button>
+        <p class="muted">Press Space, or tap the button. A pause longer than 2 seconds starts a new count.</p>
+        <p id="finder-stability" data-level="wait">Tap the pad or press Space</p>
+        <p class="muted" id="finder-count">0 taps</p>
+        <div class="stat-row">
+          <div class="stat"><span class="muted">Half-time</span><strong id="finder-half">—</strong></div>
+          <div class="stat"><span class="muted">Tapped tempo</span><strong id="finder-bpm-copy">rolling</strong></div>
+          <div class="stat"><span class="muted">Double-time</span><strong id="finder-double">—</strong></div>
+        </div>
+        <div class="row">
+          <a class="btn primary" id="finder-open" aria-disabled="true">Open in Metronome</a>
+          <button id="finder-reset" type="button">Reset</button>
+        </div>
+      </section>
+    `,
+  });
+}
+
+function drumTuningPage() {
+  return layout({
+    title: "Drum Tuning Reference — Jazz, Rock, Funk, R&B, Metal | Smooth Groove",
+    description:
+      "Interactive drum tuning reference for snare, rack tom, floor tom, and kick. Hear batter and resonant pitches for jazz, rock, funk, R&B, and metal.",
+    canonicalPath: "/tools/drum-tuning/",
+    current: "/tools/drum-tuning/",
+    extraHead: `<script type="module" src="${BASE}/js/drum-tuning.js"></script>`,
+    body: `
+      <section class="hero">
+        <p class="kicker">Drum tuning</p>
+        <h1>Drum tuning reference</h1>
+        <p class="lede">Starting pitch targets for snare, rack tom, floor tom, and kick. Play the batter or resonant reference tone, then match the drum by ear.</p>
+      </section>
+      <section class="panel">
+        <label for="tuning-style">Style
+          <select id="tuning-style">
+            <option value="jazz">Jazz</option>
+            <option value="rock" selected>Rock</option>
+            <option value="funk">Funk</option>
+            <option value="rnb">R&amp;B</option>
+            <option value="metal">Metal</option>
+          </select>
+        </label>
+        <p class="muted" id="tuning-now">Choose a head to hear its reference pitch.</p>
+        <table class="table">
+          <thead><tr><th>Drum</th><th>Batter</th><th></th><th>Resonant</th><th></th></tr></thead>
+          <tbody id="tuning-body"></tbody>
+        </table>
+        <p class="muted">These are practice starting points. Drum size, head choice, and the room still decide the final pitch.</p>
+      </section>
+    `,
+  });
+}
+
+function fretboardPage() {
+  return layout({
+    title: "Bass Fretboard Note Trainer — 4-String & 5-String | Smooth Groove",
+    description:
+      "Interactive bass fretboard trainer for 4-string EADG and 5-string BEADG. Highlight notes and scales from frets 0 to 12, hear plucked tones, and use find-the-note quiz mode.",
+    canonicalPath: "/tools/bass-fretboard/",
+    current: "/tools/bass-fretboard/",
+    extraHead: `<script type="module" src="${BASE}/js/bass-fretboard.js"></script>`,
+    body: `
+      <section class="hero">
+        <p class="kicker">Bass fretboard</p>
+        <h1>Bass fretboard note trainer</h1>
+        <p class="lede">Highlight a note or a scale across frets 0–12. Click a fret to hear a plucked bass tone, or switch on Find the Note.</p>
+      </section>
+      <section class="panel stack">
+        <div class="row">
+          <label>Bass
+            <select id="bass-strings">
+              <option value="4">4-string E A D G</option>
+              <option value="5">5-string B E A D G</option>
+            </select>
+          </label>
+          <label>Root <select id="scale-root"></select></label>
+          <label>Scale
+            <select id="scale-type">
+              <option value="pentatonic">Pentatonic</option>
+              <option value="major">Major</option>
+              <option value="minor">Minor</option>
+              <option value="blues">Blues</option>
+              <option value="dorian">Dorian</option>
+            </select>
+          </label>
+          <label>Note
+            <select id="note-find">
+              <option value="">Scale view</option>
+            </select>
+          </label>
+          <button id="quiz-toggle" type="button" aria-pressed="false">Find the Note</button>
+        </div>
+        <div id="quiz-panel" hidden>
+          <p id="quiz-prompt"></p>
+          <p class="muted" id="quiz-status"></p>
+        </div>
+        <p class="muted" id="fret-now">Click a fret to hear the note.</p>
+        <p class="muted">On a narrow screen, scroll the fretboard sideways to reach fret 12.</p>
+        <div class="fretboard" id="fretboard"></div>
       </section>
     `,
   });
@@ -476,6 +732,13 @@ await writePage("rudiments/latin-2-3-son-clave-tumbao/index.html", latinHub(groo
 await writePage("grooves/index.html", groovesPage());
 await writePage("bass-tuner/index.html", tunerPage());
 await writePage("tools/index.html", toolsPage());
+await writePage("tools/bpm-finder/index.html", bpmFinderPage());
+await writePage("tools/drum-tuning/index.html", drumTuningPage());
+await writePage("tools/bass-fretboard/index.html", fretboardPage());
+await writePage("about/index.html", aboutPage());
+await writePage("privacy/index.html", privacyPage());
+await writePage("disclosure/index.html", disclosurePage());
+await writePage("contact/index.html", contactPage());
 await writePage("404.html", notFoundPage());
 
 const urls = [
@@ -486,6 +749,13 @@ const urls = [
   "/grooves/",
   "/bass-tuner/",
   "/tools/",
+  "/tools/bpm-finder/",
+  "/tools/drum-tuning/",
+  "/tools/bass-fretboard/",
+  "/about/",
+  "/privacy/",
+  "/disclosure/",
+  "/contact/",
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
