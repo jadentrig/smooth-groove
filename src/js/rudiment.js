@@ -107,10 +107,10 @@ function onTick(step, time) {
     if (event.grace.length) {
       event.grace.forEach((_, i) => {
         const offset = (event.grace.length - i) * 0.028;
-        playDrum(ctx, Math.max(ctx.currentTime, time - offset), voices[0] || "s", false);
+        playDrum(ctx, Math.max(ctx.currentTime, time - offset), voices[0] || "s", false, lesson.latin ? "latin" : "studio");
       });
     }
-    voices.forEach((voice) => playDrum(ctx, time, voice, event.accent));
+    voices.forEach((voice) => playDrum(ctx, time, voice, event.accent, lesson.latin ? "latin" : "studio"));
   }
   // Bass tumbao under the latin clave lessons: & of 2 and beat 4.
   if (lesson.latin && (sixteenth === 6 || sixteenth === 12)) {

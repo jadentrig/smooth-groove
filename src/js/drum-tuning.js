@@ -1,4 +1,4 @@
-import { unlockAudio } from "./audio.js";
+import { unlockAudio, playDrum } from "./audio.js";
 import { DRUM_TUNINGS } from "./pitch.js";
 
 const DRUMS = [
@@ -10,20 +10,27 @@ const DRUMS = [
 
 const $ = (id) => document.getElementById(id);
 
-function playPitch(ctx, hz, kind) {
+function playPitch(ctx, hz, kind, kit) {
   const now = ctx.currentTime;
+  if (kind === "kick") {
+    playDrum(ctx, now, "k", true, kit, hz);
+    return;
+  }
+  if (kind === "snare") {
+    playDrum(ctx, now, "s", true, kit, hz);
+    return;
+  }
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
-  osc.type = kind === "kick" ? "sine" : "triangle";
+  osc.type = "triangle";
   osc.frequency.setValueAtTime(hz, now);
-  osc.frequency.exponentialRampToValueAtTime(Math.max(30, hz * 0.92), now + 0.45);
   gain.gain.setValueAtTime(0.0001, now);
   gain.gain.exponentialRampToValueAtTime(0.28, now + 0.01);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.7);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
   osc.connect(gain);
   gain.connect(ctx.destination);
   osc.start(now);
-  osc.stop(now + 0.75);
+  osc.stop(now + 0.6);
 }
 
 function render() {
@@ -45,7 +52,7 @@ function render() {
   body.querySelectorAll("button").forEach((button) => {
     button.addEventListener("click", async () => {
       const ctx = await unlockAudio();
-      playPitch(ctx, Number(button.dataset.hz), button.dataset.kind);
+      playPitch(ctx, Number(button.dataset.hz), button.dataset.kind, $("tuning-style").value);
       $("tuning-now").textContent = `${button.textContent} · ${Number(button.dataset.hz).toFixed(2)} Hz`;
     });
   });

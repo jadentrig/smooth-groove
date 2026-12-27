@@ -116,7 +116,7 @@ function onTick(step, time) {
   const sixteenth = 60 / state.bpm / 4;
   if (i % 4 === 0) playClick(ctx, time, "woodblock", i === 0);
   ["k", "s", "h", "p"].forEach((part) => {
-    if (groove.steps[part][i] && audible(part)) playDrum(ctx, time, VOICE[part], part === "s" || i === 0);
+    if (groove.steps[part][i] && audible(part)) playDrum(ctx, time, VOICE[part], part === "s" || i === 0, state.id);
   });
   if (state.id === "latin" && audible("k") && (i === 6 || i === 12)) {
     playDrum(ctx, time, "b", i === 12);
